@@ -1,0 +1,46 @@
+# Data — raw corpus is too large for git (CC-100 hi.txt.xz ~2.4 GB compressed)
+data/raw/
+data/*.txt
+data/vocab.json
+
+# Trained checkpoints (can be reproduced by running train.py)
+checkpoints/
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Virtual environments / conda
+.env
+.venv
+env/
+venv/
+*.conda
+
+# Jupyter
+.ipynb_checkpoints/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+.cursor/
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Project-specific exclusions
+CLAUDE.md
+docs/
+2026-03-22-041352-implement-the-following-plan.txt
+hindi_sentences.txt

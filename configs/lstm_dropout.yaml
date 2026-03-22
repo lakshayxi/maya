@@ -1,0 +1,43 @@
+experiment_name: "lstm_dropout"
+seed: 42
+
+data:
+  train_path: "data/train.txt"
+  val_path: "data/val.txt"
+  test_path: "data/test.txt"
+  vocab_path: "data/vocab.json"
+  min_freq: 2
+  dataset_mode: "sliding_window"
+  window_size: 5
+
+model:
+  type: "lstm"
+  embed_dim: 64
+  hidden_dim: 256
+  num_layers: 1
+  dropout: 0.3
+
+training:
+  epochs: 30
+  batch_size: 64
+  learning_rate: 0.001
+  clip_grad_norm: 1.0
+  optimizer: "adam"
+  weight_decay: 1.0e-4
+  packed_sequences: true
+  force_cpu: false
+  scheduler: "cosine"
+  label_smoothing: 0.0
+  early_stopping_patience: 5
+
+checkpointing:
+  save_dir: "checkpoints/"
+  monitor: "val_loss"
+
+logging:
+  log_every_n_epochs: 5
+  results_dir: "results/"
+
+evaluation:
+  topk_values: [1, 3, 5]
+  generate_examples: 3
